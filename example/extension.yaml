@@ -15,15 +15,15 @@ spec:
       runtimeCluster:
         helm:
           ociRepository:
-            ref: ghcr.io/stackitcloud/gardener-extension-runtime-kata/charts/admission-runtime-kata-runtime:v0.1.0-dev
+            ref: ghcr.io/stackitcloud/gardener-extension-runtime-kata/charts/admission-runtime-kata-runtime:v0.1.0
       virtualCluster:
         helm:
           ociRepository:
-            ref: ghcr.io/stackitcloud/gardener-extension-runtime-kata/charts/admission-runtime-kata-virtual-garden:v0.1.0-dev
+            ref: ghcr.io/stackitcloud/gardener-extension-runtime-kata/charts/admission-runtime-kata-virtual-garden:v0.1.0
     extension:
       helm:
         ociRepository:
-          ref: ghcr.io/stackitcloud/gardener-extension-runtime-kata/charts/gardener-extension-runtime-kata:v0.1.0-dev
+          ref: ghcr.io/stackitcloud/gardener-extension-runtime-kata/charts/gardener-extension-runtime-kata:v0.1.0
   resources:
   - kind: ContainerRuntime
     type: kata
