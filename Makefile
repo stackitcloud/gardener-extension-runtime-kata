@@ -10,7 +10,7 @@ REGISTRY                    ?= ghcr.io
 REPOSITORY                  := $(REGISTRY)/stackitcloud/gardener-extension-runtime-kata
 IS_DEV                      ?= true
 ifeq ($(IS_DEV),true)
-REPO_POSTFIX                := -dev
+REPOSITORY                  := $(REPOSITORY)/dev
 endif
 REPO_ROOT                   := $(shell dirname $(realpath $(lastword $(MAKEFILE_LIST))))
 HACK_DIR                    := $(REPO_ROOT)/hack
@@ -85,7 +85,7 @@ images: controller-image admission-image installation-image ## Builds all images
 
 .PHONY: controller-image
 controller-image: $(KO) ## Builds the controller image using ko. Use PUSH=true to also push it to a registry
-	KO_DOCKER_REPO=$(REPOSITORY)/$(EXTENSION_PREFIX)-$(NAME)$(REPO_POSTFIX) \
+	KO_DOCKER_REPO=$(REPOSITORY)/$(EXTENSION_PREFIX)-$(NAME) \
 	$(KO) build --image-label org.opencontainers.image.source="https://github.com/stackitcloud/gardener-extension-runtime-kata" \
 	--sbom none -t $(TAG) --bare \
 	--platform linux/amd64,linux/arm64 --push=$(PUSH) \
@@ -95,7 +95,7 @@ controller-image: $(KO) ## Builds the controller image using ko. Use PUSH=true t
 
 .PHONY: admission-image
 admission-image: $(KO) ## Builds the admission image using ko. Use PUSH=true to also push it to a registry
-	KO_DOCKER_REPO=$(REPOSITORY)/$(EXTENSION_PREFIX)-$(NAME_ADMISSION)$(REPO_POSTFIX) \
+	KO_DOCKER_REPO=$(REPOSITORY)/$(EXTENSION_PREFIX)-$(NAME_ADMISSION) \
 	$(KO) build --image-label org.opencontainers.image.source="https://github.com/stackitcloud/gardener-extension-runtime-kata" \
 	--sbom none -t $(TAG) --bare \
 	--platform linux/amd64,linux/arm64 --push=$(PUSH) \

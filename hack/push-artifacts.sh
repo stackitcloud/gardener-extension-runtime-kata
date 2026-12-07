@@ -147,11 +147,6 @@ unset CONTROLLER_REPO CONTROLLER_TAG INSTALLATION_NAME INSTALLATION_REPO INSTALL
 
 chart_version="$(image_tag "$controller_image")"
 
-# Propagate '-dev' suffix to chart version for dev builds (where the image repository ends in -dev).
-if [[ "$controller_repo" == *-dev ]]; then
-  chart_version="${chart_version}-dev"
-fi
-
 if ! helm_package_raw_output=$(helm package "$chart_build_dir" --version "$chart_version" -d "$helm_artifacts" 2>&1); then
   echo "Error: 'helm package' failed:" >&2
   echo "$helm_package_raw_output" >&2
