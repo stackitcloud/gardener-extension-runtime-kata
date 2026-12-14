@@ -40,9 +40,7 @@ var _ = Describe("Shoot Validator", func() {
 		}
 
 		cloudProfile = &gardencorev1beta1.CloudProfile{
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "profile-1",
-			},
+			Name: "profile-1",
 			Spec: gardencorev1beta1.CloudProfileSpec{
 				MachineCapabilities: []gardencorev1beta1.CapabilityDefinition{
 					{Name: "containerRuntime", Values: []string{"kata"}},
@@ -74,10 +72,8 @@ var _ = Describe("Shoot Validator", func() {
 		}
 
 		shoot = &gardencorev1beta1.Shoot{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-shoot",
-				Namespace: "garden-test",
-			},
+			Name:      "test-shoot",
+			Namespace: "garden-test",
 			Spec: gardencorev1beta1.ShootSpec{
 				CloudProfileName: new("profile-1"),
 				Provider: gardencorev1beta1.Provider{
@@ -180,10 +176,8 @@ var _ = Describe("Shoot Validator", func() {
 		}
 
 		namespacedProfile := &gardencorev1beta1.NamespacedCloudProfile{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "my-profile",
-				Namespace: "garden-test",
-			},
+			Name:      "my-profile",
+			Namespace: "garden-test",
 			Status: gardencorev1beta1.NamespacedCloudProfileStatus{
 				CloudProfileSpec: cloudProfile.Spec,
 			},
@@ -203,10 +197,8 @@ var _ = Describe("Shoot Validator", func() {
 		shoot.Spec.Provider.Workers[0].Machine.Type = "b1.2"
 
 		namespacedProfile := &gardencorev1beta1.NamespacedCloudProfile{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "my-profile",
-				Namespace: "garden-test",
-			},
+			Name:      "my-profile",
+			Namespace: "garden-test",
 			Status: gardencorev1beta1.NamespacedCloudProfileStatus{
 				CloudProfileSpec: cloudProfile.Spec,
 			},
