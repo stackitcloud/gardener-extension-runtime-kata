@@ -1,5 +1,5 @@
 # renovate: datasource=github-releases depName=ko-build/ko
-KO_VERSION ?= v0.19.1
+KO_VERSION ?= v0.19.2
 
 KO := $(TOOLS_BIN_DIR)/ko
 $(KO): $(call tool_version_file,$(KO),$(KO_VERSION))
