@@ -10,7 +10,12 @@ set -o pipefail
 
 PROJECT_ROOT="$(dirname "$0")"/..
 
+go mod download k8s.io/code-generator
 CODE_GEN_DIR=$(go list -mod=mod -m -f '{{.Dir}}' k8s.io/code-generator)
+if [[ -z "${CODE_GEN_DIR}" ]]; then
+  echo "Failed to resolve k8s.io/code-generator module directory" >&2
+  exit 1
+fi
 # shellcheck disable=SC1091
 source "${CODE_GEN_DIR}/kube_codegen.sh"
 
